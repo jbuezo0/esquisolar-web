@@ -1,0 +1,22 @@
+.quote-flow{scroll-margin-top:90px;background:var(--light)}
+.quote-flow [hidden]{display:none!important}
+.quote-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.quote-option{display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:transform .18s,border-color .18s}
+.quote-option:hover{transform:translateY(-3px);border-color:var(--green)}
+.quote-option:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.quote-option-icon{display:grid;place-items:center;width:52px;height:52px;background:#e8f6ef;color:#087745;border-radius:15px;font-size:1.8rem}
+.quote-option h3{margin:0;font-size:1.4rem;line-height:1.25}
+.quote-option p{margin:0;font-size:1rem}
+.quote-option small{color:var(--muted);font-size:.875rem}
+.quote-option .btn{margin-top:auto;align-self:stretch;min-height:48px}
+.quote-contact-grid{grid-template-columns:minmax(220px,.7fr) minmax(0,1.5fr);align-items:start}
+.quote-form-card{width:100%;min-width:0}
+.quote-form-card h2{font-size:clamp(1.7rem,4vw,2.25rem);line-height:1.2}
+.quote-form-card .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quote-form-card .field{min-width:0}
+.quote-form-card input,.quote-form-card select,.quote-form-card textarea{width:100%;min-width:0;font-size:1rem}
+.quote-form-card .field label,.quote-form-card .field-help,.quote-form-card .field small{font-size:1rem}
+.quote-form-card .form-section{min-width:0}
+.quote-form-status:empty{display:none}
+@media(max-width:900px){.quote-contact-grid{grid-template-columns:minmax(0,1fr)}.quote-contact{order:2}}
+@media(max-width:620px){.quote-options,.quote-form-card .form-grid{grid-template-columns:minmax(0,1fr)}.quote-option,.quote-form-card{padding:22px 18px}.quote-flow{scroll-margin-top:78px}.quote-form-card .btn{white-space:normal}.quote-form-card .check-card{font-size:1rem}}
