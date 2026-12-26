@@ -1,12 +1,12 @@
 const WHATSAPP_NUMBER = "50236529128";
 const money = new Intl.NumberFormat("es-GT", { style: "currency", currency: "GTQ" });
-const page = location.pathname.split('/').pop() || 'index.html';
+const route = location.pathname.split('/').pop() || 'index.html';
+const page = route.endsWith('.html') ? route : `${route}.html`;
 
-const nav = [['index.html','Inicio'],['productos.html','Tienda Solar'],['servicios.html','Servicios'],['nosotros.html','Nosotros'],['contacto.html','Contacto']];
+const nav = [['index.html','Inicio'],['productos.html','Tienda Solar'],['servicios.html','Servicios'],['cotizador.html','Cotizador'],['contacto.html','Contacto']];
 const categoryNav=[['/paneles-solares-guatemala','Paneles solares'],['/baterias-solares-guatemala','Baterías solares'],['/controladores-de-carga-solar','Controladores de carga'],['/inversores-hibridos-guatemala','Inversores híbridos'],['/inversores-conectados-a-la-red','Inversores atados a la red']];
 const seoPages={
-  'servicios.html':{title:'Instalación y servicios de energía solar | EsquiSolar',description:'Diseño, instalación, mantenimiento, ampliación y bombeo solar para hogares, fincas y empresas en Guatemala.'},
-  'nosotros.html':{title:'EsquiSolar | Soluciones solares en Guatemala',description:'Conozca a EsquiSolar y nuestro enfoque para diseñar soluciones solares claras, confiables y adaptadas a cada necesidad.'}
+  'servicios.html':{title:'Instalación y servicios de energía solar | EsquiSolar',description:'Diseño, instalación, mantenimiento, ampliación y bombeo solar para hogares, fincas y empresas en Guatemala.'}
 };
 function setupPageSeo(){
   const seo=seoPages[page];if(!seo)return;
@@ -18,7 +18,7 @@ function setupPageSeo(){
 }
 function whatsappUrl(text){return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`}
 function layout(){
-  document.querySelector('[data-header]').innerHTML=`<div class="topbar">☀ Envíos a todo el país · Asesoría personalizada · Equipos con garantía</div><header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/images/logo-esquisolar-icon.webp" alt="Logo de EsquiSolar" width="52" height="48"><span>EsquiSolar</span></a><button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Principal">${nav.map(([u,n])=>`<a href="${u}" ${page===u?'aria-current="page"':''}>${n}</a>`).join('')}</nav><div class="nav-actions"><a class="btn btn-outline btn-account" href="cuenta.html">👤 <span>Mi cuenta</span></a><a class="btn btn-primary" href="contacto.html#cotizacion">Solicitar cotización</a><button class="btn btn-outline cart-button" data-open-cart aria-label="Abrir carrito">🛒 <span class="cart-count" data-cart-count>0</span></button></div></div></header>`;
+  document.querySelector('[data-header]').innerHTML=`<div class="topbar">☀ Envíos a todo el país · Asesoría personalizada · Equipos con garantía</div><header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/images/logo-esquisolar-icon.webp" alt="Logo de EsquiSolar" width="52" height="48"><span>EsquiSolar</span></a><button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Principal">${nav.map(([u,n])=>`<a href="${u}" ${page===u?'aria-current="page"':''}>${n}</a>`).join('')}</nav><div class="nav-actions"><a class="btn btn-outline btn-account" href="cuenta.html">👤 <span>Mi cuenta</span></a><a class="btn btn-primary" href="cotizador.html#cotizacion">Solicitar cotización</a><button class="btn btn-outline cart-button" data-open-cart aria-label="Abrir carrito">🛒 <span class="cart-count" data-cart-count>0</span></button></div></div></header>`;
   document.querySelector('[data-footer]').innerHTML=`<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="footer-logo" src="assets/images/logo-esquisolar.webp" alt="EsquiSolar — Energía solar, eficiencia, futuro" width="220" height="220"></a><a class="footer-admin-link" href="administrar-productos.html" title="Administrar productos">Soluciones solares para ahorro, independencia energética y respaldo confiable.</a></div><div><h4>Enlaces</h4>${nav.map(([u,n])=>`<a href="${u}">${n}</a>`).join('')}<h4>Categorías solares</h4>${categoryNav.map(([u,n])=>`<a href="${u}">${n}</a>`).join('')}</div><div><h4>Contacto</h4><a href="${whatsappUrl('Hola, EsquiSolar. Quiero información.')}" target="_blank" rel="noopener">WhatsApp: +502 3652 9128</a><span>esquisolar@gmail.com</span><span>4-59 zona 1, sobre la sexta avenida, Esquipulas. Local EsquiSolar</span></div><div><h4>Horario y redes</h4><span>Lunes a sábado, 8:00 a. m. a 5:00 p. m.</span><a href="#">[FACEBOOK]</a><a href="#">[INSTAGRAM]</a><a href="#">[TIKTOK]</a></div></div><div class="footer-bottom">© ${new Date().getFullYear()} EsquiSolar · Información y precios sujetos a confirmación.</div></div></footer><a class="whatsapp-float" href="${whatsappUrl('Hola, EsquiSolar. Quiero solicitar una cotización.')}" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">✆</a><div class="toast" role="status" aria-live="polite"></div>`;
   const toggle=document.querySelector('.menu-toggle'),links=document.querySelector('.nav-links');toggle.addEventListener('click',()=>{links.classList.toggle('open');toggle.setAttribute('aria-expanded',links.classList.contains('open'))});
 }
@@ -32,9 +32,9 @@ function setupChatbot(){
   const addMessage=(text,role='bot')=>{const div=document.createElement('div');div.className=`chat-message ${role}`;div.innerHTML=text;messages.appendChild(div);messages.scrollTop=messages.scrollHeight};
   async function answer(question){
     const q=question.toLowerCase();let reply='Puedo orientarte sobre productos, precios, envíos, garantías, instalación y cotizaciones. También puedes escribir el nombre o potencia de un equipo.';
-    if(/env[ií]o|entrega|departamento|municipio/.test(q))reply='Realizamos envíos a toda Guatemala. El costo y tiempo dependen del municipio y del tamaño del equipo. <a href="contacto.html#cotizacion">Déjanos tus datos</a> para confirmarlo.';
+    if(/env[ií]o|entrega|departamento|municipio/.test(q))reply='Realizamos envíos a toda Guatemala. El costo y tiempo dependen del municipio y del tamaño del equipo. <a href="cotizador.html#cotizacion">Déjanos tus datos</a> para confirmarlo.';
     else if(/garant[ií]a/.test(q))reply='La garantía cambia según el equipo y la marca. En la página individual de cada producto verás la información disponible; la confirmamos antes de la compra.';
-    else if(/instala|sistema|cotiza|factura|consumo/.test(q))reply='Para dimensionar un sistema necesitamos conocer tu consumo, equipos, ubicación y si deseas respaldo con baterías. <a href="contacto.html#cotizacion">Solicita una evaluación aquí</a>.';
+    else if(/instala|sistema|cotiza|factura|consumo/.test(q))reply='Para dimensionar un sistema necesitamos conocer tu consumo, equipos, ubicación y si deseas respaldo con baterías. <a href="cotizador.html#cotizacion">Solicita una evaluación aquí</a>.';
     else if(/pago|precio|cuesta/.test(q))reply='Los precios aparecen en cada producto y se confirman junto con existencias y envío. Puedes agregar equipos al carrito y enviar la solicitud por WhatsApp.';
     else{
       let list=window.esquisolarProducts||[];if(!list.length){try{list=await fetch('data/productos.json?v=34').then(r=>r.json())}catch{list=[]}}
